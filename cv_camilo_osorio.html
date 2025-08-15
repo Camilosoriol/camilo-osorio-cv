@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camilo Osorio López - Currículum Vitae</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #27ae60, #2ecc71, #16a085);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+        }
+
+        .contact-item::before {
+            content: '●';
+            color: #2ecc71;
+            font-size: 1.2em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-right: 1px solid #e9ecef;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2ecc71;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #27ae60;
+        }
+
+        .summary {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #2ecc71;
+            margin-bottom: 30px;
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+
+        .experience-item {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .job-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .company {
+            font-weight: 600;
+            color: #27ae60;
+            margin-bottom: 3px;
+        }
+
+        .period {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .achievements {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .achievements li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .achievements li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #2ecc71;
+            font-size: 0.8em;
+            top: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            transition: transform 0.2s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .skill-category h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: #e8f5e8;
+            color: #27ae60;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            border: 1px solid #d4edda;
+        }
+
+        .education-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            margin-bottom: 15px;
+        }
+
+        .education-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .education-institution {
+            color: #27ae60;
+            font-size: 0.95em;
+        }
+
+        .bioreficol-highlight {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+            padding: 25px;
+            border-radius: 8px;
+            border: 2px solid #2ecc71;
+            margin-top: 20px;
+        }
+
+        .bioreficol-highlight h4 {
+            color: #27ae60;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .ai-expertise {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            margin-bottom: 20px;
+        }
+
+        .ai-expertise h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .ai-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .ai-tool {
+            background: #3498db;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .container {
+                margin: 0;
+                box-shadow: none;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .container {
+                box-shadow: none;
+                max-width: none;
+            }
+            
+            .header {
+                background: #2c3e50 !important;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>CAMILO OSORIO LÓPEZ</h1>
+            <div class="subtitle">CEO & Founding Partner | Experto en Sostenibilidad & Tecnología</div>
+            <div class="contact-info">
+                <div class="contact-item">301 647 4137</div>
+                <div class="contact-item">camilosoriol@hotmail.com</div>
+                <div class="contact-item">Caldas, Colombia</div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <section class="section">
+                    <h3 class="section-title">Habilidades Clave</h3>
+                    
+                    <div class="ai-expertise">
+                        <h4>🤖 Inteligencia Artificial & Prompt Engineering</h4>
+                        <p>Experto en herramientas de IA avanzadas para optimización de procesos y estructuración de proyectos.</p>
+                        <div class="ai-tools">
+                            <span class="ai-tool">ChatGPT</span>
+                            <span class="ai-tool">Claude</span>
+                            <span class="ai-tool">Manus</span>
+                            <span class="ai-tool">Perplexity</span>
+                            <span class="ai-tool">Grok</span>
+                            <span class="ai-tool">Gemini</span>
+                            <span class="ai-tool">DeepSeek</span>
+                            <span class="ai-tool">NotebookLM</span>
+                            <span class="ai-tool">Minimax</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h4>🌱 Sostenibilidad</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Economía Circular</span>
+                                <span class="skill-tag">Biotecnología</span>
+                                <span class="skill-tag">Sostenibilidad Territorial</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category">
+                            <h4>💼 Gestión</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Gestión de Proyectos</span>
+                                <span class="skill-tag">Levantamiento de Fondos</span>
+                                <span class="skill-tag">Liderazgo</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category">
+                            <h4>💻 Tecnología</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Desarrollo Web</span>
+                                <span class="skill-tag">Sistemas Informáticos</span>
+                                <span class="skill-tag">CRM</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category">
+                            <h4>📈 Marketing</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Marketing Digital</span>
+                                <span class="skill-tag">Community Management</span>
+                                <span class="skill-tag">E-Commerce</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">Formación</h3>
+                    
+                    <div class="education-item">
+                        <div class="education-title">Diplomado Plan Estratégico Sostenibilidad Territorial</div>
+                        <div class="education-institution">2022</div>
+                    </div>
+
+                    <div class="education-item">
+                        <div class="education-title">Aceleración y Escalamiento de Negocios</div>
+                        <div class="education-institution">2022</div>
+                    </div>
+
+                    <div class="education-item">
+                        <div class="education-title">Diplomado Empresarismo Digital</div>
+                        <div class="education-institution">2022</div>
+                    </div>
+
+                    <div class="education-item">
+                        <div class="education-title">Técnico Informático - Programador</div>
+                        <div class="education-institution">Instituto IBM (1991-1993)</div>
+                    </div>
+
+                    <div class="education-item">
+                        <div class="education-title">Administración y Gestión Empresarial</div>
+                        <div class="education-institution">España - Cataluña Empren</div>
+                    </div>
+                </section>
+            </aside>
+
+            <main class="content">
+                <section class="section">
+                    <div class="summary">
+                        <strong>Profesional con sólida trayectoria en gestión de proyectos, administración y desarrollo tecnológico</strong>, con destacada experiencia en biotecnología y economía circular. Como socio fundador y CEO de BIOREFICOL, ha demostrado liderazgo en conversión de biomasa y creación de valor a partir de subproductos del café. <strong>Experto en Inteligencia Artificial y Prompt Engineering</strong>, especializado en estructuración de proyectos para levantamiento de fondos. Su perfil combina visión estratégica para sostenibilidad territorial con habilidades técnicas en sistemas, marketing digital y comunicación, orientado a impactar organizaciones comprometidas con el medio ambiente y áreas de innovación tecnológica.
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">Experiencia Profesional</h3>
+
+                    <div class="experience-item">
+                        <div class="job-title">Jefe de Proyectos - Administrador</div>
+                        <div class="company">Use & Suggest, SAS | Economía Circular - Biotecnología</div>
+                        <div class="period">2019 – 2022</div>
+                        <ul class="achievements">
+                            <li><strong>Lideré</strong> la puesta en marcha del proyecto empresarial en Colombia, enfocado en derivados de la pulpa del café y elaboración de granizados, estableciendo una nueva línea de negocio sostenible.</li>
+                            <li><strong>Gestioné</strong> eficientemente recursos y equipos multidisciplinarios, asegurando el cumplimiento de objetivos dentro de plazos y presupuestos establecidos.</li>
+                            <li><strong>Implementé</strong> estrategias innovadoras para el desarrollo de productos, contribuyendo a la expansión de la economía circular en el sector biotecnológico.</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Import / Export Manager</div>
+                        <div class="company">Naox Europa | Alimentación Bebidas</div>
+                        <div class="period">2015 – 2018</div>
+                        <ul class="achievements">
+                            <li><strong>Diseñé</strong> e <strong>implementé</strong> políticas de ventas, promoción y distribución que resultaron en incremento significativo de ventas y consecución de objetivos a corto, mediano y largo plazo.</li>
+                            <li><strong>Gestioné</strong> relaciones comerciales con clientes potenciales y grandes cuentas de importación/exportación, expandiendo la presencia de la empresa en mercados internacionales.</li>
+                            <li><strong>Analicé</strong> estudios de mercado y <strong>desarrollé</strong> acciones estratégicas en colaboración con Marketing y Dirección, optimizando la penetración de productos en el mercado.</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Secretario de Gerencia y Encargado Informático</div>
+                        <div class="company">Xarles Terminator Europ, SA | Sanidad Ambiental</div>
+                        <div class="period">2003 – 2011</div>
+                        <ul class="achievements">
+                            <li><strong>Proporcioné</strong> soporte técnico informático integral a todas las áreas y departamentos, asegurando la continuidad operativa de los sistemas.</li>
+                            <li><strong>Diseñé</strong> y <strong>ejecuté</strong> campañas de publicidad y montajes de stands para ferias, potenciando la imagen de la empresa y captación de clientes.</li>
+                            <li><strong>Implementé</strong> y <strong>gestioné</strong> sistemas informáticos, incluyendo red interna y ADSL, y desarrollé software de gestión de clientes, optimizando la eficiencia de procesos.</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Asesor Externo Administrativo y de Informática</div>
+                        <div class="company">Trimonth Liso | Cosmética y Productos de Belleza</div>
+                        <div class="period">2013 – 2014</div>
+                        <ul class="achievements">
+                            <li><strong>Desarrollé</strong> software personalizado para gestión administrativa general, optimizando procesos internos y eficiencia operativa.</li>
+                            <li><strong>Asesoré</strong> en implementación de mejoras en procesos de gestión administrativa, contribuyendo a la modernización de la empresa.</li>
+                            <li><strong>Gestioné</strong> la presencia online como Community Manager, fortaleciendo la imagen de marca y la interacción con clientes.</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Administrativo / Profesor Formador</div>
+                        <div class="company">Escuela de Formación GAM, S.A. | Educación / Formación</div>
+                        <div class="period">2001 – 2002</div>
+                        <ul class="achievements">
+                            <li><strong>Impartí</strong> formación presencial y online en informática básica y programación, capacitando a adultos y jóvenes en nuevas tecnologías.</li>
+                            <li><strong>Realicé</strong> mantenimiento de software y hardware, asegurando el correcto funcionamiento de equipos informáticos.</li>
+                            <li><strong>Desarrollé</strong> materiales didácticos y programas de estudio adaptados a necesidades de alumnos, mejorando la calidad de la enseñanza.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div class="bioreficol-highlight">
+                    <h4>🌿 BIOREFICOL - Liderazgo en Conversión de Biomasa</h4>
+                    <p><strong>Socio Fundador y CEO</strong> de empresa líder en conversión de biomasa, especializada en valorización de subproductos del café para diversas industrias. Misión: liberar el potencial de la fruta del café desde su origen para crear materias primas utilizables en una amplia variedad de sectores industriales, promoviendo la economía circular y la sostenibilidad ambiental.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
+
